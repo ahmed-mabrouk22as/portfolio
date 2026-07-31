@@ -56,7 +56,7 @@ export const PERSONAL_INFO = {
   phone: '+20 112 495 3930',
   email: 'ahmed.mabrouk2003a@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ahmed-mabrouk-7a7313309',
-  github: 'https://github.com/ahmed-mabrouk22as',
+  github: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
   grade: 'Excellent with First Class Honors (امتياز مع مرتبة الشرف)',
   summary:
     'Front-End Developer with 2 years of freelance experience building responsive, high-performance web applications using React.js, with a strong eye for modern UI/UX, smooth animations, and polished visual detail. Graduated with an overall grade of Excellent with First Class Honors (امتياز مع مرتبة الشرف) in Artificial Intelligence from Beni Suef National University. Skilled in translating UI/UX designs into clean, reusable components, integrating REST APIs, and elevating interfaces with motion (Framer Motion), Glassmorphism effects, and well-implemented Dark Mode. Trained through intensive technical programs at ITI and NTI, backed by several international certifications and 8 years of community volunteering and leadership.',
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     description: 'Engineered a complete e-commerce platform — homepage, product catalog with filtering/sorting, product details, cart, and multi-step checkout — with centralized Redux state across 100+ dynamic products.',
     image: '/assets/ecommerce.png',
     techStack: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'REST API', 'Framer Motion'],
-    githubUrl: 'https://github.com/ahmed-mabrouk22as',
+    githubUrl: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
     cvBullets: [
       'Engineered a complete e-commerce platform — homepage, product catalog with filtering/sorting, product details, cart, and multi-step checkout — with centralized Redux state across 100+ dynamic products.',
       'Architected the UI around a component-based structure with memoization to minimize unnecessary re-renders, and integrated Framer Motion transitions for a polished, modern shopping experience.'
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     description: 'Built a full property listings website with homepage, advanced search/filtering by price and location, listing detail pages, and a contact/inquiry flow for agents.',
     image: '/assets/realestate.png',
     techStack: ['React.js', 'React Router v6', 'REST API', 'Tailwind CSS', 'Dark Mode'],
-    githubUrl: 'https://github.com/ahmed-mabrouk22as',
+    githubUrl: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
     cvBullets: [
       'Built a full property listings website with homepage, advanced search/filtering by price and location, listing detail pages, and a contact/inquiry flow for agents.',
       'Integrated a fully functional Dark Mode with Tailwind CSS, and optimized image loading to keep page-load times fast despite media-heavy listings.'
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     description: 'Architected a full internal dashboard system with login-protected access, sortable data tables, and complete CRUD management for users, products, and orders.',
     image: '/assets/analytics.png',
     techStack: ['React.js', 'Chart.js', 'Context API', 'REST API', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/ahmed-mabrouk22as',
+    githubUrl: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
     cvBullets: [
       'Architected a full internal dashboard system with login-protected access, sortable data tables, and complete CRUD management for users, products, and orders.',
       'Integrated Chart.js to visualize live sales and user-activity trends, and optimized large-table rendering with pagination and memoization to keep the dashboard responsive.'
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
     description: 'Developed a full Trello-style project management platform with multiple boards, category filtering, and state synced to a backend API.',
     image: '/assets/taskmanager.png',
     techStack: ['React.js', 'Context API', 'react-beautiful-dnd', 'REST API', 'Framer Motion'],
-    githubUrl: 'https://github.com/ahmed-mabrouk22as',
+    githubUrl: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
     cvBullets: [
       'Developed a full Trello-style project management platform with multiple boards, category filtering, and state synced to a backend API.',
       'Integrated the react-beautiful-dnd library to implement smooth, accessible drag-and-drop task reordering across boards, with state managed centrally through the Context API.'
@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
     description: 'Created a full SaaS-style web app with secure login/register and a personalized user dashboard.',
     image: '/assets/saas.png',
     techStack: ['React.js', 'React Router v6', 'Context API', 'Protected Routes', 'REST API'],
-    githubUrl: 'https://github.com/ahmed-mabrouk22as',
+    githubUrl: 'https://github.com/Ahmed-Mabrouk22a/portfolio2',
     cvBullets: [
       'Created a full SaaS-style web app with secure login/register and a personalized user dashboard.',
       'Architected a reusable Protected Route wrapper component with React Router and Context API to guard authenticated pages, and optimized session persistence with token storage and automatic redirect handling.'
