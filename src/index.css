@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root[data-theme="dark"] {
+    --color-bg-base: #080C14;
+    --color-bg-raised: #0F172A;
+    --color-bg-overlay: #1E293B;
+    --color-text-primary: #F8FAFC;
+    --color-text-muted: #94A3B8;
+    --color-signal: #38BDF8;
+    --color-signal-glow: rgba(56, 189, 248, 0.25);
+    --color-indigo: #818CF8;
+    --color-emerald: #34D399;
+    --color-amber: #FBBF24;
+    --color-border: rgba(255, 255, 255, 0.08);
+  }
+
+  :root[data-theme="light"] {
+    --color-bg-base: #F8FAFC;
+    --color-bg-raised: #FFFFFF;
+    --color-bg-overlay: #F1F5F9;
+    --color-text-primary: #0F172A;
+    --color-text-muted: #64748B;
+    --color-signal: #0284C7;
+    --color-signal-glow: rgba(2, 132, 199, 0.15);
+    --color-indigo: #6366F1;
+    --color-emerald: #059669;
+    --color-amber: #D97706;
+    --color-border: #E2E8F0;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+/* Eye-soothing glass panel */
+.glass-soothing {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .glass-soothing {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Elegant Aurora Animated Gradient Text */
+.text-aurora {
+  background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #34D399 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: auroraText 6s ease infinite;
+}
+
+@keyframes auroraText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Static Grain Noise Overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
