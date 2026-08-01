@@ -5,7 +5,7 @@ import { StatBlock } from '../common/StatBlock';
 import { TiltCard } from '../common/TiltCard';
 import { Award, GraduationCap, Briefcase, CheckCircle2, Sparkles, UserCheck, ShieldCheck, HeartHandshake } from 'lucide-react';
 
-export const AboutSection: React.FC = () => {
+export const AboutSection: React.FC = React.memo(() => {
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
 
   const getMilestoneIcon = (type: string) => {
@@ -170,4 +170,5 @@ export const AboutSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

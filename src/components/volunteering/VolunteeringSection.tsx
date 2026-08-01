@@ -4,7 +4,7 @@ import { HeartHandshake, Users, ShieldCheck, Award } from 'lucide-react';
 import { Badge } from '../common/Badge';
 import { TiltCard } from '../common/TiltCard';
 
-export const VolunteeringSection: React.FC = () => {
+export const VolunteeringSection: React.FC = React.memo(() => {
   return (
     <section id="volunteering" className="py-24 px-6 lg:px-12 border-t border-border-custom bg-bg-base">
       <div className="max-w-7xl mx-auto space-y-12">
@@ -53,4 +53,5 @@ export const VolunteeringSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

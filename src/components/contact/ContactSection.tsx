@@ -4,7 +4,7 @@ import { Send, CheckCircle2, ArrowRight, Mail, Linkedin, Github, AlertCircle } f
 import { Button } from '../common/Button';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC = React.memo(() => {
   const [step, setStep] = useState<number>(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -312,4 +312,5 @@ export const ContactSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

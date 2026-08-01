@@ -4,7 +4,7 @@ import { Award, CheckCircle2 } from 'lucide-react';
 import { Badge } from '../common/Badge';
 import { TiltCard } from '../common/TiltCard';
 
-export const TrainingSection: React.FC = () => {
+export const TrainingSection: React.FC = React.memo(() => {
   const trainingItems = MILESTONES.filter((m) => m.type === 'training' || m.type === 'certification');
 
   return (
@@ -56,4 +56,5 @@ export const TrainingSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

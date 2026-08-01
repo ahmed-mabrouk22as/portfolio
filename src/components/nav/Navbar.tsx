@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       </nav>
 
       {/* Action Controls */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <Link
           to="/resume"
           className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono text-text-muted hover:text-sky-400 border border-border-custom hover:border-sky-400/40 transition-colors"
@@ -77,9 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           <span>Resume View</span>
         </Link>
 
-        <div className="hidden sm:block">
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
 
         {/* Mobile Menu Toggle */}
         <button

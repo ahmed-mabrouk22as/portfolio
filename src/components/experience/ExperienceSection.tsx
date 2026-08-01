@@ -3,7 +3,7 @@ import { PROJECTS } from '../../data/portfolioData';
 import { Briefcase, ArrowUpRight, CheckCircle2, MessageSquare, ShieldCheck, Zap } from 'lucide-react';
 import { Badge } from '../common/Badge';
 
-export const ExperienceSection: React.FC = () => {
+export const ExperienceSection: React.FC = React.memo(() => {
   return (
     <section id="experience" className="py-24 px-6 lg:px-12 border-t border-border-custom bg-bg-base/80">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -99,4 +99,5 @@ export const ExperienceSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

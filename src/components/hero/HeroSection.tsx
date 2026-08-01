@@ -13,7 +13,7 @@ const ROLES = [
   'State Architecture Expert',
 ];
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC = React.memo(() => {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -24,30 +24,22 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-28 pb-16 px-6 lg:px-12 bg-grain overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 bg-grain overflow-hidden">
       {/* Liquid Aurora Backdrop */}
       <ParticleBackground />
 
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center relative z-10">
         {/* Left 6 Cols: Headline & Dynamic Typist Pitch */}
-        <div className="lg:col-span-6 flex flex-col items-start gap-6">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 text-xs font-mono tracking-wide shadow-sm"
-          >
-            <Award className="w-4 h-4 text-emerald-400 animate-pulse" />
-            <span>EXCELLENT WITH FIRST CLASS HONORS (امتياز مع مرتبة الشرف) • AI DEGREE</span>
-          </motion.div>
+        <div className="lg:col-span-6 flex flex-col items-start gap-5 sm:gap-6">
 
-          <div className="space-y-2">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary leading-[1.08]">
+
+          <div className="space-y-2 w-full">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary leading-[1.12] sm:leading-[1.08]">
               Crafting <span className="text-aurora">Clean & Stateful</span> Web Interfaces
             </h1>
 
             {/* Dynamic Role Switcher */}
-            <div className="h-10 flex items-center font-mono text-xl sm:text-2xl text-sky-400 font-semibold">
+            <div className="min-h-[36px] sm:h-10 flex flex-wrap items-center font-mono text-lg sm:text-2xl text-sky-400 font-semibold">
               <span className="text-text-muted mr-2">Specialized as:</span>
               <AnimatePresence mode="wait">
                 <motion.span
@@ -118,54 +110,42 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 w-full space-y-6"
         >
-          {/* Large Photo Showcase Card */}
-          <TiltCard maxTilt={5} className="w-full">
-            <div className="glass-soothing p-4 rounded-3xl border border-sky-400/30 shadow-2xl relative group overflow-hidden">
-              <div className="relative rounded-2xl overflow-hidden border border-border-custom h-[420px] sm:h-[480px] w-full">
+          {/* Standing Animated Character Cutout Showcase */}
+          <div className="relative flex flex-col items-center justify-center py-2 overflow-visible">
+            {/* Animated Standing Avatar Frame */}
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative z-10 flex flex-col items-center"
+            >
+              {/* Standalone Cutout Character Image */}
+              <div className="relative h-[320px] sm:h-[440px] w-auto flex items-end justify-center">
+                {/* Backlight Glow Spotlight */}
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-sky-400/25 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-72 h-72 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none" />
+
                 <img
-                  src="/assets/avatar.png"
-                  alt="Ahmed Mabrouk — AI Engineer & Front-End Developer"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  src="/assets/avatar_cutout_3d.png"
+                  alt="Ahmed Mabrouk — 3D Cutout Avatar (No Background)"
+                  className="h-full w-auto object-contain object-bottom drop-shadow-[0_25px_45px_rgba(56,189,248,0.5)] pointer-events-none transition-all"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-base via-bg-base/20 to-transparent" />
-
-                {/* Floating Badges */}
-                <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-xl bg-bg-base/90 border border-emerald-400/40 text-emerald-300 text-xs font-mono backdrop-blur-md shadow-lg flex items-center gap-2"
-                >
-                  <Award className="w-4 h-4 text-emerald-400" />
-                  <span>Excellent with Honors (امتياز مع مرتبة الشرف)</span>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-xl bg-bg-base/90 border border-indigo-400/40 text-indigo-300 text-xs font-mono backdrop-blur-md shadow-lg flex items-center gap-2"
-                >
-                  <Layers className="w-4 h-4 text-indigo-400" />
-                  <span>React & Redux Specialist</span>
-                </motion.div>
-
-                {/* Bottom Overlay Info Label */}
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-bg-base/90 border border-sky-400/30 backdrop-blur-xl flex items-center justify-between shadow-2xl">
-                  <div>
-                    <h3 className="font-display text-base font-bold text-text-primary">
-                      AHMED MABROUK
-                    </h3>
-                    <span className="text-xs font-mono text-emerald-400 font-semibold block">
-                      Bachelor of AI • Excellent with First Class Honors
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono border border-emerald-500/40 font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
-                    <span>AVAILABLE FOR WORK</span>
-                  </div>
-                </div>
               </div>
+
+              {/* 3D Glowing Standing Pedestal / Floor Ring */}
+              <div className="relative -mt-4 flex flex-col items-center pointer-events-none">
+                <div className="w-64 sm:w-80 h-10 bg-gradient-to-r from-sky-400/40 via-indigo-500/50 to-emerald-400/40 rounded-full blur-md animate-pulse border border-sky-400/30" />
+                <div className="w-48 sm:w-60 h-4 bg-sky-400/30 rounded-full blur-sm -mt-7" />
+              </div>
+            </motion.div>
+
+            {/* Standalone Status Badge */}
+            <div className="mt-2 flex items-center gap-3 px-4 py-2 rounded-full bg-bg-raised/90 border border-sky-400/30 backdrop-blur-md shadow-xl z-20">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block" />
+              <span className="text-xs font-mono text-text-primary font-semibold">
+                AHMED MABROUK • <span className="text-emerald-400">AVAILABLE FOR WORK</span>
+              </span>
             </div>
-          </TiltCard>
+          </div>
 
           {/* Interactive Live Mini Kanban Demo */}
           <KanbanDemo />
@@ -184,4 +164,5 @@ export const HeroSection: React.FC = () => {
       </motion.div>
     </section>
   );
-};
+});
+

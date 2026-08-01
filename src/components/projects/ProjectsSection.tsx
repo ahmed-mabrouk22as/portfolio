@@ -7,7 +7,7 @@ import { BentoCard } from '../bento/BentoCard';
 import { ExternalLink, ChevronDown, ChevronUp, Sparkles, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export const ProjectsSection: React.FC = () => {
+export const ProjectsSection: React.FC = React.memo(() => {
   const [expandedId, setExpandedId] = useState<string | null>(PROJECTS[0].id);
 
   const toggleExpand = (id: string) => {
@@ -192,4 +192,5 @@ export const ProjectsSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

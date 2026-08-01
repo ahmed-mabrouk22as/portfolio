@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Lock } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC = React.memo(() => {
   return (
     <footer className="py-12 px-6 lg:px-12 border-t border-border-custom bg-bg-base text-text-muted font-mono text-xs relative z-10">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
@@ -51,4 +51,5 @@ export const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
+});
+

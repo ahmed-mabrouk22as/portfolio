@@ -64,11 +64,12 @@ export const Home: React.FC = () => {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
+    let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     // IntersectionObserver scrollspy
     const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'training', 'volunteering', 'contact'];
@@ -89,6 +90,7 @@ export const Home: React.FC = () => {
     });
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       observer.disconnect();
     };

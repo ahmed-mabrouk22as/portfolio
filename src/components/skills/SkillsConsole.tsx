@@ -90,7 +90,7 @@ const SkillGraph3D: React.FC<{
   });
 
   return (
-    <Canvas camera={{ position: [0, 0, 7], fov: 45 }}>
+    <Canvas dpr={[1, 1.5]} gl={{ powerPreference: 'high-performance', antialias: true }} camera={{ position: [0, 0, 7], fov: 45 }}>
       <ambientLight intensity={0.7} />
       <directionalLight position={[5, 5, 5]} intensity={1} />
       <pointLight position={[-5, -5, -5]} intensity={0.8} color="#8B5CF6" />
@@ -129,7 +129,7 @@ const SkillGraph3D: React.FC<{
   );
 };
 
-export const SkillsConsole: React.FC = () => {
+export const SkillsConsole: React.FC = React.memo(() => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [is3DMode, setIs3DMode] = useState(true);
@@ -197,7 +197,7 @@ export const SkillsConsole: React.FC = () => {
               </div>
             }
           >
-            <div className="relative w-full h-[460px] rounded-3xl border border-sky-400/30 glass-soothing overflow-hidden shadow-2xl">
+            <div className="relative w-full h-[340px] sm:h-[460px] rounded-3xl border border-sky-400/30 glass-soothing overflow-hidden shadow-2xl touch-pan-y">
               <div className="absolute top-4 left-4 z-10 text-xs font-mono text-sky-400 bg-bg-base/90 px-3.5 py-2 rounded-xl border border-sky-400/40 flex items-center gap-2 shadow-lg">
                 <Sparkles className="w-4 h-4 text-sky-400 animate-pulse" />
                 <span>3D INTERACTIVE WEBGL GALAXY • ROTATING CONSTELLATION</span>
@@ -249,4 +249,5 @@ export const SkillsConsole: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

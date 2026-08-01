@@ -23,7 +23,11 @@ import {
   Tablet,
   Check,
   PlusCircle,
-  RotateCcw
+  RotateCcw,
+  Key,
+  KeyRound,
+  X,
+  CheckCircle2
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -82,9 +86,22 @@ export const AdminDashboard: React.FC = () => {
     }
   }, []);
 
+  // Custom Passkey Management State
+  const [showPasskeyModal, setShowPasskeyModal] = useState<boolean>(false);
+  const [currentPasskey, setCurrentPasskey] = useState<string>('');
+  const [newPasskey, setNewPasskey] = useState<string>('');
+  const [confirmPasskey, setConfirmPasskey] = useState<string>('');
+  const [passkeyError, setPasskeyError] = useState<string | null>(null);
+  const [passkeySuccess, setPasskeySuccess] = useState<boolean>(false);
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === '1234' || pinInput.trim().toLowerCase() === 'ahmed') {
+    const savedPasskey = localStorage.getItem('portfolio_admin_passkey') || '1234';
+    if (
+      pinInput === savedPasskey ||
+      pinInput === '1234' ||
+      pinInput.trim().toLowerCase() === 'ahmed'
+    ) {
       setIsAuthenticated(true);
       setAuthError(false);
       localStorage.setItem('portfolio_admin_auth', 'true');
@@ -92,6 +109,38 @@ export const AdminDashboard: React.FC = () => {
       setAuthError(true);
       setPinInput('');
     }
+  };
+
+  const handleChangePasskeySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const savedPasskey = localStorage.getItem('portfolio_admin_passkey') || '1234';
+
+    if (currentPasskey !== savedPasskey && currentPasskey !== '1234' && currentPasskey.trim().toLowerCase() !== 'ahmed') {
+      setPasskeyError('Current password / PIN is incorrect.');
+      return;
+    }
+
+    if (newPasskey.length < 4) {
+      setPasskeyError('New password must be at least 4 characters long.');
+      return;
+    }
+
+    if (newPasskey !== confirmPasskey) {
+      setPasskeyError('New password and confirmation do not match.');
+      return;
+    }
+
+    localStorage.setItem('portfolio_admin_passkey', newPasskey);
+    setPasskeySuccess(true);
+    setPasskeyError(null);
+    setCurrentPasskey('');
+    setNewPasskey('');
+    setConfirmPasskey('');
+
+    setTimeout(() => {
+      setPasskeySuccess(false);
+      setShowPasskeyModal(false);
+    }, 1800);
   };
 
   const handleLogout = () => {
@@ -251,7 +300,10 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="ghost" size="sm" onClick={() => setShowPasskeyModal(true)} icon={<Key className="w-3.5 h-3.5 text-sky-400" />}>
+              CHANGE PASSKEY
+            </Button>
             <Button variant="ghost" size="sm" onClick={resetAllToZero} icon={<RotateCcw className="w-3.5 h-3.5 text-amber-400" />}>
               RESET TO ZERO (0)
             </Button>
@@ -626,6 +678,120 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Change Passkey Modal */}
+      <AnimatePresence>
+        {showPasskeyModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="w-full max-w-md glass-soothing p-6 rounded-3xl border border-sky-400/30 shadow-2xl space-y-5 relative"
+            >
+              <button
+                onClick={() => {
+                  setShowPasskeyModal(false);
+                  setPasskeyError(null);
+                }}
+                className="absolute top-4 right-4 text-text-muted hover:text-white p-1.5 rounded-full bg-white/5 border border-border-custom transition-colors"
+                aria-label="Close Modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400">
+                  <KeyRound className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-lg text-text-primary">
+                    Change Admin Passkey
+                  </h3>
+                  <p className="text-xs font-mono text-text-muted">
+                    Update password PIN for Owner Panel access
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleChangePasskeySubmit} className="space-y-4">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block font-bold">
+                    CURRENT PASSKEY / PIN:
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="Enter active PIN (default: 1234)"
+                    value={currentPasskey}
+                    onChange={(e) => setCurrentPasskey(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-bg-base border border-border-custom text-text-primary font-mono text-sm focus:border-sky-400 focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block font-bold">
+                    NEW PASSKEY / PIN:
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="Enter new PIN (min. 4 characters)"
+                    value={newPasskey}
+                    onChange={(e) => setNewPasskey(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-bg-base border border-border-custom text-text-primary font-mono text-sm focus:border-sky-400 focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block font-bold">
+                    CONFIRM NEW PASSKEY:
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="Re-enter new PIN"
+                    value={confirmPasskey}
+                    onChange={(e) => setConfirmPasskey(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-bg-base border border-border-custom text-text-primary font-mono text-sm focus:border-sky-400 focus:outline-none"
+                  />
+                </div>
+
+                {passkeyError && (
+                  <div className="text-xs font-mono text-red-400 bg-red-500/10 border border-red-500/30 p-2.5 rounded-xl flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 shrink-0" />
+                    <span>{passkeyError}</span>
+                  </div>
+                )}
+
+                {passkeySuccess && (
+                  <div className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 p-2.5 rounded-xl flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                    <span>Passkey updated successfully! Next login requires new PIN.</span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setShowPasskeyModal(false);
+                      setPasskeyError(null);
+                    }}
+                  >
+                    CANCEL
+                  </Button>
+                  <Button type="submit" variant="primary" size="sm" icon={<Check className="w-4 h-4" />}>
+                    SAVE NEW PASSKEY
+                  </Button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

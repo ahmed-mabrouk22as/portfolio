@@ -172,6 +172,116 @@ export const PROJECTS: Project[] = [
     signatureInteraction: 'Seamless route guarding with instant authentication state checks',
     architectureDecision: 'Context-driven Auth Provider wrapping React Router outlet for zero-flicker protection',
     problemStatement: 'SaaS portal required robust client-side route protection and auth state handling across page refreshes.'
+  },
+  {
+    id: 'aistudio',
+    slug: 'ai-code-studio-ide',
+    index: '06',
+    title: 'AI Code Studio & Prompt Workbench IDE',
+    subtitle: 'React.js · TypeScript · Monaco Editor · OpenAI API · Tailwind CSS',
+    category: 'AI Integration & Developer Tools',
+    period: '2024',
+    description: 'Designed and developed an AI-powered code generation & refactoring studio featuring live Monaco Code Editor integration, AST syntax parsing, diff comparison, and real-time streaming completions.',
+    image: '/assets/aistudio.png',
+    techStack: ['React.js', 'TypeScript', 'Monaco Editor', 'OpenAI API', 'Tailwind CSS', 'Framer Motion'],
+    githubUrl: 'https://github.com/ahmed-mabrouk22as/portfolio',
+    cvBullets: [
+      'Engineered an interactive AI developer workbench with live Monaco Editor syntax parsing, snippet export, and streaming token responses.',
+      'Implemented client-side AST tokenization and customizable prompt presets for automatic code refactoring, bug fixing, and unit test generation.'
+    ],
+    honestReflection: 'Would implement Web Workers for offline AST code analysis and WebAssembly-based language server protocol (LSP) handling.',
+    hasFullCaseStudy: true,
+    signatureInteraction: 'Real-time side-by-side AST code diff viewer with live AI prompt completion',
+    architectureDecision: 'Decoupled streaming reader chunk processor into custom React hook with zero frame drops during heavy token streams',
+    problemStatement: 'Developers required a clean, distraction-free environment to generate, test, and compare AI-suggested code snippets without leaving their React workflow.'
+  },
+  {
+    id: 'fintech',
+    slug: 'fintech-realtime-terminal',
+    index: '07',
+    title: 'FinTech Real-Time Crypto & Stock Market Terminal',
+    subtitle: 'React.js · WebSocket API · Lightweight Charts · Redux Toolkit · Tailwind CSS',
+    category: 'Real-Time Data & FinTech',
+    period: '2024',
+    description: 'Built a high-frequency financial terminal with live WebSocket ticker feeds, interactive candlestick charts, watchlists, portfolio PnL calculator, and dark glassmorphic UI.',
+    image: '/assets/fintech.png',
+    techStack: ['React.js', 'WebSocket API', 'Redux Toolkit', 'Lightweight Charts', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/ahmed-mabrouk22as/portfolio',
+    cvBullets: [
+      'Architected a real-time market data dashboard streaming live WebSocket prices across 50+ currency pairs with sub-50ms render latency.',
+      'Integrated Lightweight Charts for interactive candlestick data visualization, technical indicators, and dynamic interval switching (1m, 1h, 1d).'
+    ],
+    honestReflection: 'Would use RxJS observables for WebSocket stream multiplexing and canvas-based orderbook rendering.',
+    hasFullCaseStudy: true,
+    signatureInteraction: 'Sub-50ms WebSocket price updates with color-flashing gain/loss animations',
+    architectureDecision: 'Throttled WebSocket tick updates using requestAnimationFrame batching to preserve 60fps chart rendering',
+    problemStatement: 'Traders required a zero-lag financial terminal to monitor live crypto and forex prices without browser tab slowdowns.'
+  },
+  {
+    id: 'telehealth',
+    slug: 'telehealth-medical-platform',
+    index: '08',
+    title: 'Telehealth & Electronic Health Records (EHR) Portal',
+    subtitle: 'React.js · WebRTC · Redux Toolkit · Tailwind CSS · REST API',
+    category: 'Healthcare & Real-Time Video',
+    period: '2024',
+    description: 'Engineered a HIPAA-compliant medical portal for virtual doctor consultations, live WebRTC video calling, online appointment scheduling, and patient health record management.',
+    image: '/assets/telehealth.png',
+    techStack: ['React.js', 'WebRTC', 'Redux Toolkit', 'Tailwind CSS', 'REST API'],
+    githubUrl: 'https://github.com/ahmed-mabrouk22as/portfolio',
+    cvBullets: [
+      'Architected a telehealth patient portal with secure WebRTC video room integration, online prescription viewer, and automated appointment reminders.',
+      'Integrated encrypted client-side health data storage and responsive scheduling calendar with multi-timezone support.'
+    ],
+    honestReflection: 'Would implement Socket.io signaling servers with TURN fallback relays for low-latency peer connections on strict firewalls.',
+    hasFullCaseStudy: true,
+    signatureInteraction: 'Instant peer-to-peer WebRTC video room initiation with live doctor chat',
+    architectureDecision: 'Separated WebRTC peer connection manager into an isolated singleton service outside React component state',
+    problemStatement: 'Patients required a secure, instant video consultation platform that loaded medical histories without screen lag on mobile devices.'
+  },
+  {
+    id: 'lms',
+    slug: 'ai-lms-learning-platform',
+    index: '09',
+    title: 'Interactive AI Learning Management System (LMS)',
+    subtitle: 'React.js · TypeScript · Video.js · Tailwind CSS · Context API',
+    category: 'EdTech & Interactive Video',
+    period: '2024',
+    description: 'Created a modern online learning portal featuring video course streaming, interactive quiz engines, automated certificate generation, and AI lesson summarization.',
+    image: '/assets/lms.png',
+    techStack: ['React.js', 'TypeScript', 'Video.js', 'Tailwind CSS', 'Context API', 'Framer Motion'],
+    githubUrl: 'https://github.com/ahmed-mabrouk22as/portfolio',
+    cvBullets: [
+      'Developed a video learning platform with interactive video playback tracking, quiz state persistence, and dynamic certificate downloads.',
+      'Implemented AI-powered transcript search allowing students to jump directly to specific timestamps within video lectures.'
+    ],
+    honestReflection: 'Would use HLS.js adaptive bitrate streaming to auto-adjust video resolution based on network speed.',
+    hasFullCaseStudy: true,
+    signatureInteraction: 'Clickable AI transcript timestamps jumping directly to video keyframes',
+    architectureDecision: 'Normalized course curriculum state tree allowing instant lesson switching with progress autosave',
+    problemStatement: 'Students needed an engaging learning experience that remembered video progress and allowed quick searching through long lectures.'
+  },
+  {
+    id: 'travel',
+    slug: 'smart-travel-booking-engine',
+    index: '10',
+    title: 'Smart Travel & Flight Booking Experience',
+    subtitle: 'React.js · Redux Toolkit · Mapbox GL · Tailwind CSS · REST API',
+    category: 'Travel & Geospatial Search',
+    period: '2024',
+    description: 'Built an end-to-end travel booking platform featuring interactive Mapbox destination discovery, flight search comparison, seat selection, and hotel reservation flows.',
+    image: '/assets/travel.png',
+    techStack: ['React.js', 'Redux Toolkit', 'Mapbox GL', 'Tailwind CSS', 'REST API'],
+    githubUrl: 'https://github.com/ahmed-mabrouk22as/portfolio',
+    cvBullets: [
+      'Designed a responsive flight & hotel booking engine with custom Mapbox GL interactive cluster maps and multi-city search filters.',
+      'Integrated an interactive visual seat selection matrix and multi-currency pricing converter.'
+    ],
+    honestReflection: 'Would implement server-sent events (SSE) for live fare drop notifications and price trend predictions.',
+    hasFullCaseStudy: true,
+    signatureInteraction: 'Interactive 3D Mapbox cluster markers updating filtered hotel cards instantly on map drag',
+    architectureDecision: 'Debounced map viewport bounds listener syncing active bounds with Redux search slice',
+    problemStatement: 'Travelers required a fast, map-centric booking portal to compare flight prices and hotel locations on an interactive canvas.'
   }
 ];
 
